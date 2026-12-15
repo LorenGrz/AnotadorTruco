@@ -139,7 +139,7 @@ Mechanical rules live in `eslint.config.*`, `tsconfig*.json`, and `.github/workf
 ## Known issues
 
 - A Papel user sees a frame of the Noche theme on a cold start (the theme is applied after the client loads; ADR 0010).
-- Switching from 30 to 15 cuts scores to 15; going back to 30 does not restore them.
+- Switching from 30 to 15 with a team past 15 asks first (`Settings`); once accepted, the cut scores do not come back when going back to 30.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

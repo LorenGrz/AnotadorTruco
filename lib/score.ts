@@ -13,6 +13,10 @@ export function bump(
   return team === 0 ? [next, scores[1]] : [scores[0], next];
 }
 
+/** Teams whose score would be cut by playing to `target` (e.g. going from 30 to 15). */
+export const cutBy = (scores: Scores, target: Target): Team[] =>
+  ([0, 1] as const).filter((t) => scores[t] > target);
+
 export const winner = (scores: Scores, target: Target): Team | null =>
   scores[0] >= target ? 0 : scores[1] >= target ? 1 : null;
 
