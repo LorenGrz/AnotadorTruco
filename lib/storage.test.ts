@@ -10,7 +10,7 @@ describe("parseSaved", () => {
     expect(parseSaved("x").scores).toEqual([0, 0]);
   });
 
-  it("should keep a valid saved game", () => {
+  it("should keep the saved game when it is valid", () => {
     const saved = {
       settings: { ...defaultSettings, target: 15, names: ["Ana", "Beto"] },
       scores: [7, 12],
@@ -18,7 +18,7 @@ describe("parseSaved", () => {
     expect(parseSaved(saved)).toEqual(saved);
   });
 
-  it("should clamp scores to the target and drop invalid values", () => {
+  it("should clamp or drop scores when they are out of range or not integers", () => {
     const r = parseSaved({ settings: { target: 15 }, scores: [40, -2] });
     expect(r.scores).toEqual([15, 0]);
     expect(parseSaved({ scores: [1.5, "3"] }).scores).toEqual([0, 0]);
@@ -29,7 +29,7 @@ describe("parseSaved", () => {
     expect(r.settings.names).toEqual(["Nos", "Ellos"]);
   });
 
-  it("should cut long names and ignore unknown theme or style", () => {
+  it("should cut names and use the default theme and style when they are too long or unknown", () => {
     const r = parseSaved({
       settings: { names: ["x".repeat(40), "B"], theme: "neon", style: "x" },
     });
