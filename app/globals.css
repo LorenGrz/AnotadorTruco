@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Two palettes: a walnut table at night, and kraft paper with ink. */
+:root,
+[data-theme="noche"] {
+  --fondo: #211812;
+  --mesa: #2c2119;
+  --veta: #45362b;
+  --texto: #f2e6cf;
+  --apagado: #a89580;
+  --acento: #e9a23b;
+  --palo: #ead5ab;
+  --cabeza: #c43d2b;
+  --tinta: #f2e6cf;
+}
+
+[data-theme="papel"] {
+  --fondo: #e9dcc1;
+  --mesa: #f4ebd8;
+  --veta: #cdb994;
+  --texto: #2a2018;
+  --apagado: #6f5e49;
+  --acento: #2f5d4a;
+  --palo: #b88a4f;
+  --cabeza: #b3362a;
+  --tinta: #2a2018;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="sistema"] {
+    --fondo: #e9dcc1;
+    --mesa: #f4ebd8;
+    --veta: #cdb994;
+    --texto: #2a2018;
+    --apagado: #6f5e49;
+    --acento: #2f5d4a;
+    --palo: #b88a4f;
+    --cabeza: #b3362a;
+    --tinta: #2a2018;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-mesa: var(--mesa);
+  --color-veta: var(--veta);
+  --color-texto: var(--texto);
+  --color-apagado: var(--apagado);
+  --color-acento: var(--acento);
+  --font-display: var(--font-young), Georgia, serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--fondo);
+  color: var(--texto);
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms;
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+/* A match is laid on the table: it drops in from slightly above, already tilted. */
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translate(0, -6px) scale(1.08);
+  }
+}
+.lay {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lay 220ms var(--ease-out-soft) both;
+}
+
+/* The number answers each tap. */
+@keyframes tick {
+  40% {
+    transform: scale(1.12);
+  }
+}
+.tick {
+  animation: tick 240ms var(--ease-out-soft);
+}
+
+dialog.sheet {
+  margin: auto auto 0;
+  max-height: 90dvh;
+  width: 100%;
+  max-width: 32rem;
+  border-radius: 28px 28px 0 0;
+  background: var(--mesa);
+  color: var(--texto);
+  padding: 0;
+}
+dialog.sheet[open] {
+  animation: rise 280ms var(--ease-out-soft);
+}
+dialog.sheet::backdrop {
+  background: color-mix(in oklab, #120c08 55%, transparent);
+}
+@keyframes rise {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lay,
+  .tick,
+  dialog.sheet[open] {
+    animation: none;
+  }
+}

@@ -1,0 +1,147 @@
+import { type ButtonHTMLAttributes, type ReactNode } from "react";
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "quiet";
+};
+
+export function Button({
+  variant = "primary",
+  className = "",
+  ...props
+}: ButtonProps) {
+  const look =
+    variant === "primary"
+      ? "bg-texto text-fondo"
+      : "border border-veta text-texto";
+  return (
+    <button
+      type="button"
+      className={`h-13 rounded-2xl px-6 text-base font-semibold transition-transform duration-150 active:scale-[0.97] ${look} ${className}`}
+      {...props}
+    />
+  );
+}
+
+type Option<T> = { value: T; label: string };
+
+/** A row of mutually exclusive choices, read by screen readers as a radio group. */
+export function Segmented<T extends string | number>({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: Option<T>[];
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="flex rounded-2xl bg-fondo p-1"
+    >
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="radio"
+          aria-checked={o.value === value}
+          onClick={() => onChange(o.value)}
+          className="h-11 flex-1 rounded-xl text-sm font-medium text-apagado transition-colors aria-checked:bg-mesa aria-checked:text-texto aria-checked:shadow-[0_1px_0_var(--veta)]"
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Switch({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="group flex min-h-14 w-full items-center justify-between gap-4 text-left"
+    >
+      <span className="flex flex-col">
+        <span>{label}</span>
+        {hint && <span className="text-sm text-apagado">{hint}</span>}
+      </span>
+      <span className="relative h-7 w-12 shrink-0 rounded-full bg-veta transition-colors group-aria-checked:bg-acento">
+        <span className="absolute top-1 left-1 size-5 rounded-full bg-texto transition-transform group-aria-checked:translate-x-5 group-aria-checked:bg-fondo" />
+      </span>
+    </button>
+  );
+}
+
+/**
+ * Bottom sheet on the native dialog: focus trap, Esc and the back gesture come for free.
+ * Mounted only while open; `closedby="any"` closes it on a tap outside where the browser supports it.
+ */
+export function Sheet({
+  open,
+  onClose,
+  title,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+}) {
+  if (!open) return null;
+  return (
+    <dialog
+      ref={(d) => {
+        if (d && !d.open) d.showModal();
+      }}
+      className="sheet"
+      aria-label={title}
+      onClose={onClose}
+      {...{ closedby: "any" }}
+    >
+      <div className="flex max-h-[90dvh] flex-col pb-[env(safe-area-inset-bottom)]">
+        <div className="flex items-center justify-between px-6 pt-5 pb-3">
+          <h2 className="font-display text-2xl">{title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="-mr-3 h-11 rounded-xl px-3 text-apagado active:scale-95"
+          >
+            Listo
+          </button>
+        </div>
+        <div className="overflow-y-auto px-6 pb-8">{children}</div>
+      </div>
+    </dialog>
+  );
+}
+
+export function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-3 border-t border-veta py-5 first:border-t-0 first:pt-1">
+      <h3 className="text-sm text-apagado">{label}</h3>
+      {children}
+    </section>
+  );
+}
