@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "name": "AnotadorTruco",
+  "org": null,
+  "stacks": ["next"],
+  "extras": [],
+  "decisions": [
+    {
+      "key": "frontend-style",
+      "title": "Frontend architecture",
+      "value": "simple",
+      "why": "A one-screen score keeper with two sheets: pure logic in lib, UI in components.",
+      "alternatives": ["feature-sliced: more structure than one screen needs"],
+      "source": "user"
+    },
+    {
+      "key": "data",
+      "title": "Data and persistence",
+      "value": "localStorage only",
+      "why": "The current game and settings are per phone; no backend on a static site.",
+      "alternatives": ["a backend: nothing is shared between devices"],
+      "source": "user"
+    },
+    {
+      "key": "auth",
+      "title": "Auth strategy",
+      "value": "none",
+      "why": "No accounts; everything is local to the browser.",
+      "alternatives": [],
+      "source": "user"
+    },
+    {
+      "key": "testing",
+      "title": "Testing",
+      "value": "Vitest unit tests for scoring, match boxes and storage parsing; component test for the scorer; manual mobile browser check",
+      "why": "The scoring rules that can break silently are pure and cheap to test.",
+      "alternatives": ["Playwright e2e: more setup than this game needs now"],
+      "source": "user"
+    },
+    {
+      "key": "deploy",
+      "title": "Deploy target",
+      "value": "GitHub Pages via Actions, Next.js static export with basePath /AnotadorTruco, public repo, installable PWA offline",
+      "why": "Free hosting that works from the link; same setup as AnotadorTruco.",
+      "alternatives": [
+        "Vercel: not requested",
+        "private repo: needs GitHub Pro"
+      ],
+      "source": "user"
+    },
+    {
+      "key": "sdd",
+      "title": "Specs before features",
+      "value": "light",
+      "why": "Only big features get a spec; small changes go straight to implementation.",
+      "alternatives": ["required", "off"],
+      "source": "user"
+    }
+  ],
+  "pending": []
+}
