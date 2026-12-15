@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { RULES, type Block } from "@/lib/rules";
-import { arrowKeys, AutoHeight } from "./ui";
+import { arrowKeys, AutoHeight, observeSize } from "./ui";
 
 function RuleBlock({ block }: { block: Block }) {
   switch (block.kind) {
@@ -86,17 +86,16 @@ export function Rules() {
   // Observed, not read once: on first open the sheet is not laid out yet and the tab has no size.
   const measure = useCallback((el: HTMLButtonElement | null) => {
     if (!el) return;
-    const ro = new ResizeObserver(() => {
+    return observeSize(el, () => {
       if (!el.offsetWidth) return;
       setPill({ left: el.offsetLeft, width: el.offsetWidth });
-      el.scrollIntoView({
+      // Center the tab in its row; only the row scrolls, never the sheet.
+      const row = el.parentElement;
+      row?.scrollTo({
+        left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2,
         behavior: "smooth",
-        block: "nearest",
-        inline: "nearest",
       });
     });
-    ro.observe(el);
-    return () => ro.disconnect();
   }, []);
 
   return (
@@ -131,7 +130,7 @@ export function Rules() {
               const from = e.currentTarget;
               arrowKeys(e, i, RULES.length, (j) => select(j, from));
             }}
-            className="relative h-10 shrink-0 rounded-full px-4 text-sm text-apagado transition-colors duration-300 aria-selected:text-fondo"
+            className={`relative h-10 shrink-0 rounded-full px-4 text-sm text-apagado transition-colors duration-300 aria-selected:text-fondo ${pill ? "" : "aria-selected:bg-texto"}`}
           >
             {s.title}
           </button>

@@ -17,7 +17,7 @@ See AGENTS.md for the full table (dev/test/lint/typecheck/format/format:check).
 ## Architecture
 
 - `lib/score.ts` (`bump` clamped 0..target, `winner`, `boxes`/`halves` for the match boxes and the malas/buenas split), `lib/storage.ts` (`parseSaved` validates localStorage `anotador:v1`: settings + scores), `lib/rules.ts` (rulebook data), `lib/wake.ts` (screen wake lock), `lib/install.ts` (install prompt, iOS check, SW registration), `lib/sound.ts`.
-- `components/App.tsx`: owns `Saved` and the open panel (`none | rules | settings | confirm | winner`); `Scorer` (two tap columns + −), `Tally` (match box / tally SVG / number), `Rules` (tabs), `Settings`, `ui.tsx` (`Button`, `Segmented`, `Switch`, `Sheet`, `Field`).
+- `components/App.tsx`: owns `Saved` and the open panel (`none | rules | settings | confirm | winner`); `Scorer` (two tap columns + −), `Tally` (match box / tally SVG / number), `Rules` (tabs), `Settings`, `ui.tsx` (`Button`, `Segmented`, `Switch`, `Sheet`, `Field`, `AutoHeight`, `arrowKeys`, `observeSize`).
 - `public/sw.js` + `manifest.webmanifest`: installable and offline (ADR 0009).
 
 ## Conventions
