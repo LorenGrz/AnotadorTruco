@@ -25,7 +25,7 @@ export function arrowKeys(
     [i]?.focus();
 }
 
-/** Calls `onResize` now and whenever `el` changes size; returns the cleanup for a ref callback. */
+/** Calls `onResize` once `el` is laid out and whenever it changes size; returns the cleanup for a ref callback. */
 export function observeSize(el: HTMLElement, onResize: () => void) {
   const ro = new ResizeObserver(onResize);
   ro.observe(el);
