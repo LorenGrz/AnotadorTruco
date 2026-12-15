@@ -100,6 +100,25 @@ describe("App", () => {
     expect(scoreOf("Nos")).toBe(22);
   });
 
+  it("should switch to 15 at once when a score is exactly 15", () => {
+    seed({ settings: { target: 30 }, scores: [15, 4] });
+    render(<App />);
+    openSettings();
+    fireEvent.click(screen.getByRole("radio", { name: "A 15" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("a 15")).toBeTruthy();
+  });
+
+  it("should name both teams when both scores are past 15", () => {
+    seed({ settings: { target: 30 }, scores: [22, 18] });
+    render(<App />);
+    openSettings();
+    fireEvent.click(screen.getByRole("radio", { name: "A 15" }));
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Nos tiene 22 y Ellos tiene 18. Si pasás a 15, quedan en 15",
+    );
+  });
+
   it("should cut the scores to 15 when the cut warning is accepted", () => {
     seed({ settings: { target: 30 }, scores: [22, 9] });
     render(<App />);

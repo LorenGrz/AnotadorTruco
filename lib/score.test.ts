@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { boxes, bump, halves, winner } from "./score";
+import { boxes, bump, cutBy, halves, winner } from "./score";
 
 describe("bump", () => {
   it("should add one point to the given team when it is below the target", () => {
@@ -12,6 +12,17 @@ describe("bump", () => {
 
   it("should stop at the target when adding past it", () => {
     expect(bump([15, 0], 0, 1, 15)).toEqual([15, 0]);
+  });
+});
+
+describe("cutBy", () => {
+  it("should list the teams past the target when moving to a lower target", () => {
+    expect(cutBy([22, 18], 15)).toEqual([0, 1]);
+    expect(cutBy([9, 18], 15)).toEqual([1]);
+  });
+
+  it("should list no team when every score is at or below the target", () => {
+    expect(cutBy([15, 3], 15)).toEqual([]);
   });
 });
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Scores, Target } from "@/lib/score";
+import { cutBy, type Scores, type Target } from "@/lib/score";
 import {
   defaultSettings,
   MAX_NAME,
@@ -25,9 +25,9 @@ export function Settings({
   const { names } = settings;
   // Going to 15 with a team past 15 cuts its score: ask first.
   const [confirmCut, setConfirmCut] = useState(false);
-  const over = ([0, 1] as const).filter((i) => scores[i] > 15);
+  const over = cutBy(scores, 15);
   const pickTarget = (target: Target) => {
-    if (target === 15 && over.length > 0) return setConfirmCut(true);
+    if (cutBy(scores, target).length > 0) return setConfirmCut(true);
     setConfirmCut(false);
     onChange({ target });
   };

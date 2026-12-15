@@ -23,7 +23,7 @@ worker makes it work offline after the first visit (ADR 0009).
 
 - Scoring: a tap on a column calls `App.add` → `bump` (clamped to the target) → save; reaching
   the target opens the winner sheet and locks the columns until − or a new game.
-- Settings: `App.changeSettings` merges the patch and clamps the scores when switching 30 → 15.
+- Settings: `App.changeSettings` merges the patch and clamps the scores to the target. Before switching 30 → 15 with a team past 15 (`cutBy` in `lib/score.ts`), `Settings` shows a warning and cuts only on «Pasar a 15».
 
 ## External services
 
