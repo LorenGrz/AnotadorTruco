@@ -1,4 +1,5 @@
-import type { Target } from "@/lib/score";
+import { useState } from "react";
+import type { Scores, Target } from "@/lib/score";
 import {
   defaultSettings,
   MAX_NAME,
@@ -7,16 +8,29 @@ import {
   type Theme,
 } from "@/lib/storage";
 import { InstallButton } from "./InstallButton";
-import { Field, Segmented, Switch } from "./ui";
+import { Button, Field, Segmented, Switch } from "./ui";
 
 export function Settings({
   settings,
+  scores,
+  teamNames,
   onChange,
 }: {
   settings: S;
+  scores: Scores;
+  /** Names as shown on the scorer (a blank name already falls back to the default). */
+  teamNames: readonly [string, string];
   onChange: (patch: Partial<S>) => void;
 }) {
   const { names } = settings;
+  // Going to 15 with a team past 15 cuts its score: ask first.
+  const [confirmCut, setConfirmCut] = useState(false);
+  const over = ([0, 1] as const).filter((i) => scores[i] > 15);
+  const pickTarget = (target: Target) => {
+    if (target === 15 && over.length > 0) return setConfirmCut(true);
+    setConfirmCut(false);
+    onChange({ target });
+  };
   const rename = (i: 0 | 1, v: string) =>
     onChange({ names: i === 0 ? [v, names[1]] : [names[0], v] });
 
@@ -26,12 +40,36 @@ export function Settings({
         <Segmented<Target>
           label="Puntos del partido"
           value={settings.target}
-          onChange={(target) => onChange({ target })}
+          onChange={pickTarget}
           options={[
             { value: 15, label: "A 15" },
             { value: 30, label: "A 30" },
           ]}
         />
+        {confirmCut && (
+          <div role="alert" className="flex flex-col gap-3 pt-1">
+            <p className="leading-relaxed">
+              {over
+                .map((i) => `${teamNames[i]} tiene ${scores[i]}`)
+                .join(" y ")}
+              . Si pasás a 15, {over.length > 1 ? "quedan" : "queda"} en 15 y
+              esos puntos no vuelven.
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              <Button variant="quiet" onClick={() => setConfirmCut(false)}>
+                Seguir a 30
+              </Button>
+              <Button
+                onClick={() => {
+                  setConfirmCut(false);
+                  onChange({ target: 15 });
+                }}
+              >
+                Pasar a 15
+              </Button>
+            </div>
+          </div>
+        )}
       </Field>
 
       <Field label="Equipos">

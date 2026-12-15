@@ -78,11 +78,34 @@ describe("App", () => {
     expect(scoreOf("Nos")).toBe(0);
   });
 
-  it("should cut the scores to 15 when the target changes from 30 to 15", () => {
+  it("should switch to 15 at once when no score is past 15", () => {
+    seed({ settings: { target: 30 }, scores: [12, 9] });
+    render(<App />);
+    openSettings();
+    fireEvent.click(screen.getByRole("radio", { name: "A 15" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("a 15")).toBeTruthy();
+    expect(scoreOf("Nos")).toBe(12);
+  });
+
+  it("should keep playing to 30 when the cut warning is declined", () => {
     seed({ settings: { target: 30 }, scores: [22, 9] });
     render(<App />);
     openSettings();
     fireEvent.click(screen.getByRole("radio", { name: "A 15" }));
+    expect(screen.getByRole("alert").textContent).toContain("Nos tiene 22");
+    fireEvent.click(screen.getByRole("button", { name: "Seguir a 30" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("a 30")).toBeTruthy();
+    expect(scoreOf("Nos")).toBe(22);
+  });
+
+  it("should cut the scores to 15 when the cut warning is accepted", () => {
+    seed({ settings: { target: 30 }, scores: [22, 9] });
+    render(<App />);
+    openSettings();
+    fireEvent.click(screen.getByRole("radio", { name: "A 15" }));
+    fireEvent.click(screen.getByRole("button", { name: "Pasar a 15" }));
     expect(scoreOf("Nos")).toBe(15);
     expect(scoreOf("Ellos")).toBe(9);
     expect(screen.getByText("a 15")).toBeTruthy();

@@ -46,7 +46,7 @@ export function App() {
 
   const changeSettings = (patch: Partial<S>) => {
     const s = { ...settings, ...patch };
-    // Switching from 30 to 15 keeps scores inside the new target.
+    // Switching from 30 to 15 keeps scores inside the new target (Settings asks before cutting).
     const clamp = (n: number) => Math.min(n, s.target);
     update({ settings: s, scores: [clamp(scores[0]), clamp(scores[1])] });
   };
@@ -116,7 +116,12 @@ export function App() {
         onClose={closeIf("settings")}
         title="Ajustes"
       >
-        <Settings settings={settings} onChange={changeSettings} />
+        <Settings
+          settings={settings}
+          scores={scores}
+          teamNames={names}
+          onChange={changeSettings}
+        />
       </Sheet>
       <Sheet
         open={panel === "confirm"}
