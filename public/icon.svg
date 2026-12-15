@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#211812"/>
+  <g transform="translate(106 106) scale(3)" stroke="#ead5ab" stroke-width="7" stroke-linecap="round">
+    <line x1="14" y1="88" x2="14" y2="14" transform="rotate(-1.5 50 50)"/>
+    <line x1="12" y1="13" x2="86" y2="13" transform="rotate(1 50 50)"/>
+    <line x1="87" y1="12" x2="87" y2="86" transform="rotate(-1 50 50)"/>
+    <line x1="86" y1="87" x2="13" y2="87" transform="rotate(1.5 50 50)"/>
+    <line x1="20" y1="81" x2="80" y2="20"/>
+  </g>
+  <g transform="translate(106 106) scale(3)" fill="#c43d2b" stroke="none">
+    <ellipse cx="14" cy="14" rx="5.8" ry="7" transform="rotate(-1.5 50 50)"/>
+    <ellipse cx="86" cy="13" rx="7" ry="5.8" transform="rotate(1 50 50)"/>
+    <ellipse cx="87" cy="86" rx="5.8" ry="7" transform="rotate(-1 50 50)"/>
+    <ellipse cx="13" cy="87" rx="7" ry="5.8" transform="rotate(1.5 50 50)"/>
+    <ellipse cx="80" cy="20" rx="5.8" ry="7" transform="rotate(45 80 20)"/>
+  </g>
+</svg>
