@@ -65,6 +65,14 @@ body {
   overscroll-behavior: none;
 }
 
+/* A thin scrollbar in the theme's own colors, no arrows. In the base layer so a utility (the tab row's hidden bar) still wins. */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--veta) transparent;
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 3px;
@@ -116,7 +124,37 @@ dialog.sheet::backdrop {
   }
 }
 
+/* Switching rule tabs: the pill glides, the sheet eases to the new height, the text slides in from the tab's side. */
+.tab-pill {
+  transition:
+    transform 320ms var(--ease-out-soft),
+    width 320ms var(--ease-out-soft);
+}
+.auto-height {
+  transition: height 320ms var(--ease-out-soft);
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+.slide-from-end {
+  --from: 28px;
+  animation: slide-in 300ms var(--ease-out-soft) both;
+}
+.slide-from-start {
+  --from: -28px;
+  animation: slide-in 300ms var(--ease-out-soft) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tab-pill,
+  .auto-height {
+    transition: none;
+  }
+  .slide-from-end,
+  .slide-from-start,
   .lay,
   .tick,
   dialog.sheet[open] {

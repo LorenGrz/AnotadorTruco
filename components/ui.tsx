@@ -1,4 +1,6 @@
 import {
+  useCallback,
+  useState,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -152,7 +154,12 @@ export function Sheet({
             Listo
           </button>
         </div>
-        <div className="overflow-y-auto px-6 pb-8">{children}</div>
+        <div
+          data-sheet-scroll
+          className="overflow-y-auto overscroll-contain px-6 pb-8"
+        >
+          {children}
+        </div>
       </div>
     </dialog>
   );
@@ -170,5 +177,24 @@ export function Field({
       <h3 className="text-sm text-apagado">{label}</h3>
       {children}
     </section>
+  );
+}
+
+/**
+ * Animates its own height to follow its content, so a sheet grows or shrinks smoothly
+ * instead of jumping when what is inside changes.
+ */
+export function AutoHeight({ children }: { children: ReactNode }) {
+  const [height, setHeight] = useState<number>();
+  const observe = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div className="auto-height overflow-hidden" style={{ height }}>
+      <div ref={observe}>{children}</div>
+    </div>
   );
 }
