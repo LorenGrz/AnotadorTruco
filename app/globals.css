@@ -26,6 +26,7 @@
   --tinta: #2a2018;
 }
 
+/* Sistema repeats the Papel values: CSS cannot reuse a selector's variables inside a media query without JS. */
 @media (prefers-color-scheme: light) {
   [data-theme="sistema"] {
     --fondo: #e9dcc1;

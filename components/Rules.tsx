@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { RULES, type Block } from "@/lib/rules";
+import { arrowKeys } from "./ui";
 
 function RuleBlock({ block }: { block: Block }) {
   switch (block.kind) {
@@ -73,7 +74,7 @@ export function Rules() {
         aria-label="Secciones del reglamento"
         className="-mx-6 flex gap-1 overflow-x-auto px-6 [scrollbar-width:none]"
       >
-        {RULES.map((s) => (
+        {RULES.map((s, i) => (
           <button
             key={s.id}
             type="button"
@@ -81,7 +82,11 @@ export function Rules() {
             id={`tab-${s.id}`}
             aria-selected={s.id === tab}
             aria-controls="rules-panel"
+            tabIndex={s.id === tab ? 0 : -1}
             onClick={() => setTab(s.id)}
+            onKeyDown={(e) =>
+              arrowKeys(e, i, RULES.length, (j) => setTab(RULES[j]?.id ?? tab))
+            }
             className="h-10 shrink-0 rounded-full px-4 text-sm text-apagado transition-colors aria-selected:bg-texto aria-selected:text-fondo"
           >
             {s.title}

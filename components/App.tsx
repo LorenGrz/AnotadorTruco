@@ -2,7 +2,13 @@ import { useEffect, useState } from "react";
 import { registerServiceWorker } from "@/lib/install";
 import { bump, winner, type Scores, type Team } from "@/lib/score";
 import { buzz, play } from "@/lib/sound";
-import { load, save, type Saved, type Settings as S } from "@/lib/storage";
+import {
+  defaultSettings,
+  load,
+  save,
+  type Saved,
+  type Settings as S,
+} from "@/lib/storage";
 import { keepAwake } from "@/lib/wake";
 import { Rules } from "./Rules";
 import { Scorer } from "./Scorer";
@@ -11,15 +17,13 @@ import { Button, Sheet } from "./ui";
 
 type Panel = "none" | "rules" | "settings" | "confirm" | "winner";
 
-const DEFAULT_NAMES = ["Nos", "Ellos"] as const;
-
 export function App() {
   const [saved, setSaved] = useState<Saved>(load);
   const [panel, setPanel] = useState<Panel>("none");
   const { settings, scores } = saved;
   const names = [
-    settings.names[0].trim() || DEFAULT_NAMES[0],
-    settings.names[1].trim() || DEFAULT_NAMES[1],
+    settings.names[0].trim() || defaultSettings.names[0],
+    settings.names[1].trim() || defaultSettings.names[1],
   ] as const;
   const won = winner(scores, settings.target);
 
@@ -30,7 +34,8 @@ export function App() {
   const setScores = (next: Scores) => update({ settings, scores: next });
 
   const add = (team: Team) => {
-    if (won !== null) return;
+    // A finished game (also after a reload) answers a tap with the winner sheet.
+    if (won !== null) return setPanel("winner");
     const next = bump(scores, team, 1, settings.target);
     setScores(next);
     const done = winner(next, settings.target) !== null;

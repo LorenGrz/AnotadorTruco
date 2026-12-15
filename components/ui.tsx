@@ -1,4 +1,24 @@
-import { type ButtonHTMLAttributes, type ReactNode } from "react";
+import {
+  type ButtonHTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+
+/** Arrow keys move between the items of a tablist or radiogroup and select the one they land on. */
+export function arrowKeys(
+  e: KeyboardEvent<HTMLButtonElement>,
+  index: number,
+  count: number,
+  select: (i: number) => void,
+) {
+  const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+  if (!step) return;
+  e.preventDefault();
+  const i = (index + step + count) % count;
+  select(i);
+  const items = e.currentTarget.parentElement?.children;
+  (items?.[i] as HTMLElement | undefined)?.focus();
+}
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "quiet";
@@ -42,13 +62,20 @@ export function Segmented<T extends string | number>({
       aria-label={label}
       className="flex rounded-2xl bg-fondo p-1"
     >
-      {options.map((o) => (
+      {options.map((o, i) => (
         <button
           key={o.value}
           type="button"
           role="radio"
           aria-checked={o.value === value}
+          tabIndex={o.value === value ? 0 : -1}
           onClick={() => onChange(o.value)}
+          onKeyDown={(e) =>
+            arrowKeys(e, i, options.length, (j) => {
+              const next = options[j];
+              if (next) onChange(next.value);
+            })
+          }
           className="h-11 flex-1 rounded-xl text-sm font-medium text-apagado transition-colors aria-checked:bg-mesa aria-checked:text-texto aria-checked:shadow-[0_1px_0_var(--veta)]"
         >
           {o.label}

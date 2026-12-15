@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { boxes, bump, halves, winner } from "./score";
 
 describe("bump", () => {
-  it("should add one point to the given team", () => {
+  it("should add one point to the given team when it is below the target", () => {
     expect(bump([3, 4], 1, 1, 30)).toEqual([3, 5]);
   });
 
@@ -16,17 +16,17 @@ describe("bump", () => {
 });
 
 describe("winner", () => {
-  it("should be null while nobody reached the target", () => {
+  it("should be null when nobody reached the target", () => {
     expect(winner([14, 29], 30)).toBeNull();
   });
 
-  it("should be the team that reached the target", () => {
+  it("should be the team when it reached the target", () => {
     expect(winner([10, 15], 15)).toBe(1);
   });
 });
 
 describe("boxes", () => {
-  it("should fill boxes of five and leave the rest empty", () => {
+  it("should fill boxes of five and leave the rest empty when points do not fill every box", () => {
     expect(boxes(13, 3)).toEqual([5, 5, 3]);
     expect(boxes(0, 3)).toEqual([0, 0, 0]);
   });

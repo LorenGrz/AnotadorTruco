@@ -1,5 +1,6 @@
 import type { Target } from "@/lib/score";
 import {
+  defaultSettings,
   MAX_NAME,
   type Settings as S,
   type Style,
@@ -41,7 +42,7 @@ export function Settings({
               aria-label={`Nombre del equipo ${i + 1}`}
               value={names[i]}
               maxLength={MAX_NAME}
-              placeholder={i === 0 ? "Nos" : "Ellos"}
+              placeholder={defaultSettings.names[i]}
               onChange={(e) => rename(i, e.target.value)}
               className="h-12 min-w-0 rounded-xl border border-veta bg-fondo px-4 font-display text-lg placeholder:text-apagado"
             />

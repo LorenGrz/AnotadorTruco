@@ -9,6 +9,28 @@ export type Block =
 
 export type Section = { id: string; title: string; blocks: Block[] };
 
+// Value tables shared by their own tab and the Puntos summary, so the two never drift apart.
+const ENVIDO = [
+  ["Envido", "2", "1"],
+  ["Real envido", "3", "1"],
+  ["Envido + envido", "4", "2"],
+  ["Envido + real envido", "5", "2"],
+  ["Envido + envido + real envido", "7", "4"],
+  ["Falta envido", "Lo que le falta al que va ganando", "Lo acumulado, o 1"],
+];
+
+const TRUCO = [
+  ["Truco", "2", "1"],
+  ["Retruco", "3", "2"],
+  ["Vale cuatro", "4", "3"],
+];
+
+const FLOR = [
+  ["Flor", "3", "—"],
+  ["Contraflor", "6", "4 (con flor me achico)"],
+  ["Contraflor al resto", "Lo que le falta al que va ganando", "Lo acumulado"],
+];
+
 export const RULES: Section[] = [
   {
     id: "basico",
@@ -84,24 +106,13 @@ export const RULES: Section[] = [
           "Sin dos del mismo palo: vale la carta más alta, del 1 al 7.",
           "Primero dice sus tantos el mano. Quien pierde puede decir «son buenas» sin mostrar.",
           "Si empatan, gana el mano. Los tantos del que gana se muestran al terminar la mano.",
+          "El envido se puede repetir; el real envido y la falta envido se cantan una sola vez.",
         ],
       },
       {
         kind: "table",
         head: ["Canto", "Querido", "No querido"],
-        rows: [
-          ["Envido", "2", "1"],
-          ["Real envido", "3", "1"],
-          ["Envido + envido", "4", "2"],
-          ["Envido + real envido", "5", "2"],
-          ["Real envido + real envido", "6", "3"],
-          ["Envido + envido + real envido", "7", "4"],
-          [
-            "Falta envido",
-            "Lo que le falta al que va ganando",
-            "Lo acumulado, o 1",
-          ],
-        ],
+        rows: ENVIDO,
       },
       {
         kind: "note",
@@ -124,11 +135,7 @@ export const RULES: Section[] = [
       {
         kind: "table",
         head: ["Canto", "Querido", "No querido"],
-        rows: [
-          ["Truco", "2", "1"],
-          ["Retruco", "3", "2"],
-          ["Vale cuatro", "4", "3"],
-        ],
+        rows: TRUCO,
       },
       {
         kind: "list",
@@ -159,11 +166,7 @@ export const RULES: Section[] = [
       {
         kind: "table",
         head: ["Canto", "Gana", "Si se achica"],
-        rows: [
-          ["Flor", "3", "—"],
-          ["Contraflor", "6", "4 (con flor me achico)"],
-          ["Contraflor al resto", "Lo que falta para ganar", "Lo acumulado"],
-        ],
+        rows: FLOR,
       },
       {
         kind: "note",
@@ -179,21 +182,9 @@ export const RULES: Section[] = [
       {
         kind: "table",
         head: ["Jugada", "Querido", "No querido"],
-        rows: [
-          ["Mano sin cantos", "1", "—"],
-          ["Envido", "2", "1"],
-          ["Real envido", "3", "1"],
-          ["Envido + envido", "4", "2"],
-          ["Envido + real envido", "5", "2"],
-          ["Envido + envido + real envido", "7", "4"],
-          ["Falta envido", "Lo que falta para ganar", "Lo acumulado, o 1"],
-          ["Truco", "2", "1"],
-          ["Retruco", "3", "2"],
-          ["Vale cuatro", "4", "3"],
-          ["Flor", "3", "—"],
-          ["Contraflor", "6", "4"],
-        ],
+        rows: [["Mano sin cantos", "1", "—"], ...ENVIDO, ...TRUCO],
       },
+      { kind: "table", head: ["Flor", "Gana", "Si se achica"], rows: FLOR },
     ],
   },
   {

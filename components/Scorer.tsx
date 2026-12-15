@@ -2,7 +2,7 @@ import type { Scores, Target, Team } from "@/lib/score";
 import type { Style } from "@/lib/storage";
 import { Tally } from "./Tally";
 
-/** The two columns. Tapping anywhere in a column adds a point; the − below takes one back. */
+/** The two columns. Tapping anywhere in a column adds a point (or, once the game is over, shows the result); the − below takes one back. */
 export function Scorer({
   names,
   scores,
@@ -31,9 +31,8 @@ export function Scorer({
           <button
             type="button"
             onClick={() => onAdd(team)}
-            aria-disabled={locked}
-            aria-label={`Sumar un punto a ${names[team]}. Tiene ${scores[team]}.`}
-            className="flex w-full flex-1 flex-col items-center gap-2 rounded-3xl px-2 pt-2 transition-colors active:bg-mesa/60 aria-disabled:active:bg-transparent"
+            aria-label={`${locked ? "Ver el resultado" : `Sumar un punto a ${names[team]}`}. ${names[team]} tiene ${scores[team]}.`}
+            className="flex w-full flex-1 flex-col items-center gap-2 rounded-3xl px-2 pt-2 transition-colors active:bg-mesa/60"
           >
             <span className="flex max-w-full items-baseline gap-2">
               <span className="truncate font-display text-2xl">

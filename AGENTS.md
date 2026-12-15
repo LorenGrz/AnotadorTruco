@@ -113,7 +113,7 @@ Mechanical rules live in `eslint.config.*`, `tsconfig*.json`, and `.github/workf
 
 - Pure logic lives in `lib/` (no React, fully unit-tested); UI in `components/`; `app/` only wires the page.
 - The app is client-only (`components/AppLoader.tsx` uses `dynamic(..., { ssr: false })`): it reads `localStorage` on first render.
-- `useEffect` only for outside systems (the timer interval, the service worker registration); the install prompt uses `useSyncExternalStore` over `lib/install.ts`.
+- `useEffect` only for outside systems (the service worker registration, `<html data-theme>`, the screen wake lock); the install prompt uses `useSyncExternalStore` over `lib/install.ts`.
 - Sheets (`Sheet` in `components/ui.tsx`) are native `<dialog>`s mounted only while open; `App` closes a panel only if it is still the current one (`closeIf`), because a dialog's close event arrives after the next panel opened.
 - The rulebook (`lib/rules.ts`) is data: tabs of blocks (`p`, `list`, `table`, `note`); a value that varies between tables gets a `note`. `rules.test.ts` guards the table shapes.
 - localStorage is an untrusted boundary: `lib/storage.ts` `parseSaved` narrows it.
@@ -138,7 +138,8 @@ Mechanical rules live in `eslint.config.*`, `tsconfig*.json`, and `.github/workf
 
 ## Known issues
 
-- None yet.
+- A Papel user sees a frame of the Noche theme on a cold start (the theme is applied after the client loads; ADR 0010).
+- Switching from 30 to 15 cuts scores to 15; going back to 30 does not restore them.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
