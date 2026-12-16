@@ -131,6 +131,9 @@ export function Switch({
  * Bottom sheet on the native dialog: focus trap, Esc and the back gesture come for free.
  * Mounted only while open; `closedby="any"` closes it on a tap outside where the browser supports it.
  */
+/** How long a sheet takes to slide down: the closing transition of dialog.sheet in globals.css. */
+const CLOSE_MS = 240;
+
 export function Sheet({
   open,
   onClose,
@@ -142,11 +145,21 @@ export function Sheet({
   title: string;
   children: ReactNode;
 }) {
-  if (!open) return null;
+  // Stays mounted after `open` turns false, so the sheet can slide down before it goes.
+  const [mounted, setMounted] = useState(open);
+  if (open && !mounted) setMounted(true);
+  if (!mounted) return null;
   return (
     <dialog
       ref={(d) => {
-        if (d && !d.open) d.showModal();
+        if (!d) return;
+        if (open) {
+          if (!d.open) d.showModal();
+          return;
+        }
+        if (d.open) d.close();
+        const t = setTimeout(() => setMounted(false), CLOSE_MS);
+        return () => clearTimeout(t);
       }}
       className="sheet"
       aria-label={title}
