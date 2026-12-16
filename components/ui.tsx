@@ -1,4 +1,6 @@
 import {
+  useCallback,
+  useState,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -16,8 +18,18 @@ export function arrowKeys(
   e.preventDefault();
   const i = (index + step + count) % count;
   select(i);
-  const items = e.currentTarget.parentElement?.children;
-  (items?.[i] as HTMLElement | undefined)?.focus();
+  // Siblings of the same role only: the row may hold other elements (the tab pill).
+  const role = e.currentTarget.getAttribute("role") ?? "";
+  e.currentTarget.parentElement
+    ?.querySelectorAll<HTMLElement>(`:scope > [role="${role}"]`)
+    [i]?.focus();
+}
+
+/** Calls `onResize` once `el` is laid out and whenever it changes size; returns the cleanup for a ref callback. */
+export function observeSize(el: HTMLElement, onResize: () => void) {
+  const ro = new ResizeObserver(onResize);
+  ro.observe(el);
+  return () => ro.disconnect();
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -152,7 +164,12 @@ export function Sheet({
             Listo
           </button>
         </div>
-        <div className="overflow-y-auto px-6 pb-8">{children}</div>
+        <div
+          data-sheet-scroll
+          className="overflow-y-auto overscroll-contain px-6 pb-8"
+        >
+          {children}
+        </div>
       </div>
     </dialog>
   );
@@ -170,5 +187,23 @@ export function Field({
       <h3 className="text-sm text-apagado">{label}</h3>
       {children}
     </section>
+  );
+}
+
+/**
+ * Animates its own height to follow its content, so a sheet grows or shrinks smoothly
+ * instead of jumping when what is inside changes.
+ */
+export function AutoHeight({ children }: { children: ReactNode }) {
+  const [height, setHeight] = useState<number>();
+  const observe = useCallback(
+    (el: HTMLDivElement | null) =>
+      el ? observeSize(el, () => setHeight(el.offsetHeight)) : undefined,
+    [],
+  );
+  return (
+    <div className="auto-height overflow-hidden" style={{ height }}>
+      <div ref={observe}>{children}</div>
+    </div>
   );
 }

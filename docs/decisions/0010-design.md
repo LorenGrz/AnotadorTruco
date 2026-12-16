@@ -24,6 +24,9 @@ redesigning the rest. The scorer is used at a table, often at night, glancing fr
 - Type: Young Serif for names and numbers, Instrument Sans for text.
 - The scorer fills the screen: tap anywhere in a column to add, − below it. Rules and settings
   open as bottom sheets (native `<dialog>`), so nothing distracts during play.
+- Switching rule tabs never jumps: the pill glides to the new tab, the sheet eases to the new height
+  (`AutoHeight` in `components/ui.tsx`, a ResizeObserver plus a height transition), and the text
+  slides in from the side of the chosen tab. Scrollbars are thin and in the theme's colors.
 - Box size comes from the height left on screen, so all of a 30-point column fits on a 667px
   phone without scrolling.
 
