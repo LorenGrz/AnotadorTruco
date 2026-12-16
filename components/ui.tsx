@@ -1,5 +1,4 @@
 import {
-  useCallback,
   useState,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
@@ -174,11 +173,14 @@ export function Sheet({
   open,
   onClose,
   title,
+  fixedHeight = false,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Always at full height, so it keeps one size whatever it shows. */
+  fixedHeight?: boolean;
   children: ReactNode;
 }) {
   // Stays mounted after `open` turns false, so the sheet can slide down before it goes,
@@ -207,7 +209,9 @@ export function Sheet({
       onClose={onClose}
       {...{ closedby: "any" }}
     >
-      <div className="flex max-h-[90dvh] flex-col pb-[env(safe-area-inset-bottom)]">
+      <div
+        className={`flex ${fixedHeight ? "h-[90dvh]" : "max-h-[90dvh]"} flex-col pb-[env(safe-area-inset-bottom)]`}
+      >
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
           <h2 className="font-display text-2xl">{shown.title}</h2>
           <IconButton label="Cerrar" onClick={onClose} className="-mr-3">
@@ -216,7 +220,7 @@ export function Sheet({
         </div>
         <div
           data-sheet-scroll
-          className="overflow-y-auto overscroll-contain px-6 pb-8"
+          className="overflow-x-clip overflow-y-auto overscroll-contain px-6 pb-8"
         >
           {shown.children}
         </div>
@@ -237,23 +241,5 @@ export function Field({
       <h3 className="text-sm text-apagado">{label}</h3>
       {children}
     </section>
-  );
-}
-
-/**
- * Animates its own height to follow its content, so a sheet grows or shrinks smoothly
- * instead of jumping when what is inside changes.
- */
-export function AutoHeight({ children }: { children: ReactNode }) {
-  const [height, setHeight] = useState<number>();
-  const observe = useCallback(
-    (el: HTMLDivElement | null) =>
-      el ? observeSize(el, () => setHeight(el.offsetHeight)) : undefined,
-    [],
-  );
-  return (
-    <div className="auto-height overflow-hidden" style={{ height }}>
-      <div ref={observe}>{children}</div>
-    </div>
   );
 }

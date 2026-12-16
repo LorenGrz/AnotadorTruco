@@ -108,6 +108,7 @@ export function App() {
         open={panel === "rules"}
         onClose={closeIf("rules")}
         title="Reglamento"
+        fixedHeight
       >
         <Rules />
       </Sheet>

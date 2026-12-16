@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { RULES, type Block } from "@/lib/rules";
-import { arrowKeys, AutoHeight, observeSize } from "./ui";
+import { arrowKeys, observeSize } from "./ui";
 
 function RuleBlock({ block }: { block: Block }) {
   switch (block.kind) {
@@ -136,19 +136,17 @@ export function Rules() {
           </button>
         ))}
       </div>
-      <AutoHeight>
-        <div
-          key={tab}
-          id="rules-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${tab}`}
-          className={`flex flex-col gap-4 ${dir > 0 ? "slide-from-end" : dir < 0 ? "slide-from-start" : ""}`}
-        >
-          {section?.blocks.map((b, i) => (
-            <RuleBlock key={i} block={b} />
-          ))}
-        </div>
-      </AutoHeight>
+      <div
+        key={tab}
+        id="rules-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${tab}`}
+        className={`flex flex-col gap-4 ${dir > 0 ? "slide-from-end" : dir < 0 ? "slide-from-start" : ""}`}
+      >
+        {section?.blocks.map((b, i) => (
+          <RuleBlock key={i} block={b} />
+        ))}
+      </div>
     </div>
   );
 }

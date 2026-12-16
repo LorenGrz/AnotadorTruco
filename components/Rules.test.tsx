@@ -9,8 +9,7 @@ import {
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Rules } from "./Rules";
 
-// jsdom has no layout. The observer reports on observe and on `resizeAll()`; an element's
-// height is its text length, so a tab with more text is taller.
+// jsdom has no layout. The observer reports on observe and on `resizeAll()`.
 const observers: (() => void)[] = [];
 const resizeAll = () => act(() => observers.forEach((report) => report()));
 const scrollTo = vi.fn();
@@ -27,20 +26,13 @@ beforeAll(() => {
     unobserve() {}
   };
   Element.prototype.scrollTo = scrollTo;
-  Object.defineProperties(HTMLElement.prototype, {
-    offsetWidth: { configurable: true, get: () => 60 },
-    offsetHeight: {
-      configurable: true,
-      get(this: HTMLElement) {
-        return this.textContent.length;
-      },
-    },
+  Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+    configurable: true,
+    get: () => 60,
   });
 });
 
 const pill = (c: HTMLElement) => c.querySelector<HTMLElement>(".tab-pill");
-const heldHeight = () =>
-  screen.getByRole("tabpanel").parentElement?.parentElement?.style.height;
 
 describe("Rules", () => {
   afterEach(() => {
@@ -79,17 +71,6 @@ describe("Rules", () => {
     expect(document.activeElement).toBe(
       screen.getByRole("tab", { name: "Truco", selected: true }),
     );
-  });
-
-  it("should follow the new tab's height when the tab changes", () => {
-    render(<Rules />);
-    const basico = heldHeight();
-    fireEvent.click(screen.getByRole("tab", { name: "Señas" }));
-    resizeAll();
-    const senas = heldHeight();
-    expect(basico).toMatch(/^\d+px$/);
-    expect(senas).toMatch(/^\d+px$/);
-    expect(senas).not.toBe(basico);
   });
 
   it("should scroll the sheet to the top and the row to the tab when a tab is picked", () => {

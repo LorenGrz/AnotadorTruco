@@ -13,7 +13,7 @@ Live: https://lorengrz.github.io/AnotadorTruco/
 - Team names, two warm themes (Noche, Papel) or the system's, and toggles for keeping the screen on
   (on by default), vibration and sound.
 - Rules and settings open in sheets that slide up and back down. Rule tabs glide between each
-  other and the sheet eases to each tab's height. Reduced motion turns the movement off.
+  other in a sheet that keeps one height. Reduced motion turns the movement off.
 
 ## Stack
 
