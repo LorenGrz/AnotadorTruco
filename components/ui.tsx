@@ -138,14 +138,14 @@ export function Sheet({
   open,
   onClose,
   title,
-  tall = false,
+  fixedHeight = false,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   /** Always at full height, so it keeps one size whatever it shows. */
-  tall?: boolean;
+  fixedHeight?: boolean;
   children: ReactNode;
 }) {
   // Stays mounted after `open` turns false, so the sheet can slide down before it goes,
@@ -175,7 +175,7 @@ export function Sheet({
       {...{ closedby: "any" }}
     >
       <div
-        className={`flex ${tall ? "h-[90dvh]" : "max-h-[90dvh]"} flex-col pb-[env(safe-area-inset-bottom)]`}
+        className={`flex ${fixedHeight ? "h-[90dvh]" : "max-h-[90dvh]"} flex-col pb-[env(safe-area-inset-bottom)]`}
       >
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
           <h2 className="font-display text-2xl">{shown.title}</h2>
@@ -189,7 +189,7 @@ export function Sheet({
         </div>
         <div
           data-sheet-scroll
-          className="overflow-y-auto overscroll-contain px-6 pb-8"
+          className="overflow-x-clip overflow-y-auto overscroll-contain px-6 pb-8"
         >
           {shown.children}
         </div>

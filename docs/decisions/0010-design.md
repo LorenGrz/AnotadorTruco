@@ -28,10 +28,11 @@ redesigning the rest. The scorer is used at a table, often at night, glancing fr
   they close (Listo, Esc, a tap outside): CSS transitions with `@starting-style` and discrete
   `display`/`overlay`. A browser without those opens and closes them at once.
 - Switching rule tabs never jumps: the pill glides to the new tab and the text slides in from the side
-  of the chosen tab. The Reglamento sheet keeps one height, its full 90dvh (`Sheet`'s `tall`), and each
-  tab scrolls only its own text. An earlier version eased the sheet to each tab's height; Loren
-  preferred it fixed. Stacking every tab in one grid cell to take the tallest one's height was
-  dropped: a short tab could then scroll into blank space. Scrollbars are thin and in the theme's colors.
+  of the chosen tab. The Reglamento sheet keeps one height, its full 90dvh (`Sheet`'s `fixedHeight`), and its
+  body scrolls only as far as the open tab's text. Loren asked for the tallest tab's height; stacking
+  every tab in one grid cell gave that but let a short tab scroll into blank space, so the sheet takes
+  the 90dvh cap instead: the same on a phone, where the longest tab is taller than that, and a blank
+  strip at the bottom only on screens over about 1070px tall. Scrollbars are thin and in the theme's colors.
 - Box size comes from the height left on screen, so all of a 30-point column fits on a 667px
   phone without scrolling.
 
