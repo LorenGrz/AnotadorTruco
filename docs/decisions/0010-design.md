@@ -27,9 +27,11 @@ redesigning the rest. The scorer is used at a table, often at night, glancing fr
 - Sheets slide up from the bottom edge and back down, and the backdrop fades with them, whichever way
   they close (Listo, Esc, a tap outside): CSS transitions with `@starting-style` and discrete
   `display`/`overlay`. A browser without those opens and closes them at once.
-- Switching rule tabs never jumps: the pill glides to the new tab, the sheet eases to the new height
-  (`AutoHeight` in `components/ui.tsx`, a ResizeObserver plus a height transition), and the text
-  slides in from the side of the chosen tab. Scrollbars are thin and in the theme's colors.
+- Switching rule tabs never jumps: the pill glides to the new tab and the text slides in from the side
+  of the chosen tab. The Reglamento sheet keeps one height, its full 90dvh (`Sheet`'s `tall`), and each
+  tab scrolls only its own text. An earlier version eased the sheet to each tab's height; Loren
+  preferred it fixed. Stacking every tab in one grid cell to take the tallest one's height was
+  dropped: a short tab could then scroll into blank space. Scrollbars are thin and in the theme's colors.
 - Box size comes from the height left on screen, so all of a 30-point column fits on a 667px
   phone without scrolling.
 

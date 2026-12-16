@@ -149,14 +149,11 @@ dialog.sheet[open]::backdrop {
   }
 }
 
-/* Switching rule tabs: the pill glides, the sheet eases to the new height, the text slides in from the tab's side. */
+/* Switching rule tabs: the pill glides and the text slides in from the tab's side; the sheet keeps its height. */
 .tab-pill {
   transition:
     transform 320ms var(--ease-out-soft),
     width 320ms var(--ease-out-soft);
-}
-.auto-height {
-  transition: height 320ms var(--ease-out-soft);
 }
 @keyframes slide-in {
   from {
@@ -175,7 +172,6 @@ dialog.sheet[open]::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .tab-pill,
-  .auto-height,
   dialog.sheet,
   dialog.sheet::backdrop {
     transition: none;
