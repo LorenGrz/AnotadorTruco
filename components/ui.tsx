@@ -54,6 +54,41 @@ export function Button({
   );
 }
 
+/** A round 44px button holding a line icon drawn in a 24-unit box; `label` is its accessible name. */
+export function IconButton({
+  label,
+  onClick,
+  className = "",
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className={`grid size-11 place-items-center rounded-full text-apagado transition-transform active:scale-90 ${className}`}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        className="size-6"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        {children}
+      </svg>
+    </button>
+  );
+}
+
 type Option<T> = { value: T; label: string };
 
 /** A row of mutually exclusive choices, read by screen readers as a radio group. */
@@ -175,13 +210,9 @@ export function Sheet({
       <div className="flex max-h-[90dvh] flex-col pb-[env(safe-area-inset-bottom)]">
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
           <h2 className="font-display text-2xl">{shown.title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="-mr-3 h-11 rounded-xl px-3 text-apagado active:scale-95"
-          >
-            Listo
-          </button>
+          <IconButton label="Cerrar" onClick={onClose} className="-mr-3">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </IconButton>
         </div>
         <div
           data-sheet-scroll
