@@ -9,9 +9,9 @@ Live: https://lorengrz.github.io/AnotadorTruco/
 
 - Tap a column to add a point, − to take one off. Matches, hand-drawn strokes or just the number.
 - Plays to 15 or 30. Switching from 30 to 15 warns first, and only if a score would be cut.
-- Winner banner with Revancha; Nuevo partido asks first; the game survives a reload.
-- Team names, two warm themes (Noche, Papel) or the system's, screen kept on, optional vibration
-  and sound.
+- Winner sheet with Revancha; Nuevo partido asks first; the game survives a reload.
+- Team names, two warm themes (Noche, Papel) or the system's, and toggles for keeping the screen on
+  (on by default), vibration and sound.
 - Rules and settings open in sheets that slide up and back down. Rule tabs glide between each
   other and the sheet eases to each tab's height. Reduced motion turns the movement off.
 
