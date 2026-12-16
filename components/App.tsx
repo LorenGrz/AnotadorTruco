@@ -13,7 +13,7 @@ import { keepAwake } from "@/lib/wake";
 import { Rules } from "./Rules";
 import { Scorer } from "./Scorer";
 import { Settings } from "./Settings";
-import { Button, Sheet } from "./ui";
+import { Button, IconButton, Sheet } from "./ui";
 
 type Panel = "none" | "rules" | "settings" | "confirm" | "winner";
 
@@ -154,37 +154,5 @@ export function App() {
         </div>
       </Sheet>
     </main>
-  );
-}
-
-function IconButton({
-  label,
-  onClick,
-  children,
-}: {
-  label: string;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="grid size-11 place-items-center rounded-full text-apagado transition-transform active:scale-90"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        className="size-6"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        {children}
-      </svg>
-    </button>
   );
 }
