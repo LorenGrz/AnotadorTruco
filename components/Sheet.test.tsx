@@ -13,9 +13,9 @@ beforeAll(() => {
   };
 });
 
-const sheet = (open: boolean) => (
-  <Sheet open={open} onClose={() => {}} title="Ajustes">
-    Contenido
+const sheet = (open: boolean, text = "Contenido") => (
+  <Sheet open={open} onClose={() => {}} title={`Título ${text}`}>
+    {text}
   </Sheet>
 );
 
@@ -30,7 +30,7 @@ describe("Sheet", () => {
     expect(container.querySelector("dialog")?.open).toBe(true);
   });
 
-  it("should stay on the page while it slides down, then go", () => {
+  it("should stay mounted until the slide ends when closed", () => {
     vi.useFakeTimers();
     const { container, rerender } = render(sheet(true));
     rerender(sheet(false));
@@ -38,9 +38,19 @@ describe("Sheet", () => {
     expect(dialog?.open).toBe(false);
     expect(dialog?.textContent).toContain("Contenido");
     act(() => {
-      vi.advanceTimersByTime(300);
+      vi.advanceTimersByTime(500);
     });
     expect(container.querySelector("dialog")).toBeNull();
+  });
+
+  it("should keep showing its last content when what it shows changes as it closes", () => {
+    vi.useFakeTimers();
+    const { container, rerender } = render(sheet(true, "Ganó Nos"));
+    rerender(sheet(false, "0 a 0"));
+    const dialog = container.querySelector("dialog");
+    expect(dialog?.textContent).toContain("Ganó Nos");
+    expect(dialog?.textContent).not.toContain("0 a 0");
+    expect(dialog?.getAttribute("aria-label")).toBe("Título Ganó Nos");
   });
 
   it("should stay open when shown again while sliding down", () => {
@@ -49,7 +59,7 @@ describe("Sheet", () => {
     rerender(sheet(false));
     rerender(sheet(true));
     act(() => {
-      vi.advanceTimersByTime(300);
+      vi.advanceTimersByTime(500);
     });
     expect(container.querySelector("dialog")?.open).toBe(true);
   });

@@ -127,13 +127,14 @@ export function Switch({
   );
 }
 
+/** How long a sheet takes to slide up or down: the transition of dialog.sheet in globals.css. */
+const SLIDE_MS = 420;
+
 /**
  * Bottom sheet on the native dialog: focus trap, Esc and the back gesture come for free.
- * Mounted only while open; `closedby="any"` closes it on a tap outside where the browser supports it.
+ * Mounted while open and while it slides down; `closedby="any"` closes it on a tap outside where
+ * the browser supports it.
  */
-/** How long a sheet takes to slide down: the closing transition of dialog.sheet in globals.css. */
-const CLOSE_MS = 240;
-
 export function Sheet({
   open,
   onClose,
@@ -145,9 +146,13 @@ export function Sheet({
   title: string;
   children: ReactNode;
 }) {
-  // Stays mounted after `open` turns false, so the sheet can slide down before it goes.
+  // Stays mounted after `open` turns false, so the sheet can slide down before it goes,
+  // showing what it showed when it closed (a restart must not redraw it on the way out).
   const [mounted, setMounted] = useState(open);
+  const [shown, setShown] = useState({ title, children });
   if (open && !mounted) setMounted(true);
+  if (open && (shown.title !== title || shown.children !== children))
+    setShown({ title, children });
   if (!mounted) return null;
   return (
     <dialog
@@ -158,17 +163,18 @@ export function Sheet({
           return;
         }
         if (d.open) d.close();
-        const t = setTimeout(() => setMounted(false), CLOSE_MS);
+        const t = setTimeout(() => setMounted(false), SLIDE_MS);
         return () => clearTimeout(t);
       }}
       className="sheet"
-      aria-label={title}
+      aria-label={shown.title}
+      inert={!open}
       onClose={onClose}
       {...{ closedby: "any" }}
     >
       <div className="flex max-h-[90dvh] flex-col pb-[env(safe-area-inset-bottom)]">
         <div className="flex items-center justify-between px-6 pt-5 pb-3">
-          <h2 className="font-display text-2xl">{title}</h2>
+          <h2 className="font-display text-2xl">{shown.title}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -181,7 +187,7 @@ export function Sheet({
           data-sheet-scroll
           className="overflow-y-auto overscroll-contain px-6 pb-8"
         >
-          {children}
+          {shown.children}
         </div>
       </div>
     </dialog>
