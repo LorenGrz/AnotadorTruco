@@ -177,10 +177,21 @@ export function Sheet({
           <h2 className="font-display text-2xl">{shown.title}</h2>
           <button
             type="button"
+            aria-label="Cerrar"
             onClick={onClose}
-            className="-mr-3 h-11 rounded-xl px-3 text-apagado active:scale-95"
+            className="-mr-3 grid size-11 place-items-center rounded-full text-apagado transition-transform active:scale-90"
           >
-            Listo
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.6}
+              strokeLinecap="round"
+              aria-hidden
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
           </button>
         </div>
         <div

@@ -1,5 +1,11 @@
 // @vitest-environment jsdom
-import { act, cleanup, render } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Sheet } from "./ui";
 
@@ -28,6 +34,17 @@ describe("Sheet", () => {
   it("should open as a modal when shown", () => {
     const { container } = render(sheet(true));
     expect(container.querySelector("dialog")?.open).toBe(true);
+  });
+
+  it("should close when the X is tapped", () => {
+    const onClose = vi.fn();
+    render(
+      <Sheet open onClose={onClose} title="Ajustes">
+        x
+      </Sheet>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(onClose).toHaveBeenCalledOnce();
   });
 
   it("should stay mounted until the slide ends when closed", () => {
