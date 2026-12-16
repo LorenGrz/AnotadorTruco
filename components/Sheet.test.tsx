@@ -43,7 +43,7 @@ describe("Sheet", () => {
     expect(container.querySelector("dialog")).toBeNull();
   });
 
-  it("should keep showing its last content when what it shows changes as it closes", () => {
+  it("should keep its last content and ignore taps when what it shows changes as it closes", () => {
     vi.useFakeTimers();
     const { container, rerender } = render(sheet(true, "Ganó Nos"));
     rerender(sheet(false, "0 a 0"));
@@ -51,6 +51,7 @@ describe("Sheet", () => {
     expect(dialog?.textContent).toContain("Ganó Nos");
     expect(dialog?.textContent).not.toContain("0 a 0");
     expect(dialog?.getAttribute("aria-label")).toBe("Título Ganó Nos");
+    expect(dialog?.hasAttribute("inert")).toBe(true);
   });
 
   it("should stay open when shown again while sliding down", () => {
