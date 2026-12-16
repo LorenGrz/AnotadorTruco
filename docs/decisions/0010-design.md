@@ -24,6 +24,9 @@ redesigning the rest. The scorer is used at a table, often at night, glancing fr
 - Type: Young Serif for names and numbers, Instrument Sans for text.
 - The scorer fills the screen: tap anywhere in a column to add, − below it. Rules and settings
   open as bottom sheets (native `<dialog>`), so nothing distracts during play.
+- Sheets slide up from the bottom edge and back down, and the backdrop fades with them, whichever way
+  they close (Listo, Esc, a tap outside): CSS transitions with `@starting-style` and discrete
+  `display`/`overlay`. A browser without those opens and closes them at once.
 - Switching rule tabs never jumps: the pill glides to the new tab, the sheet eases to the new height
   (`AutoHeight` in `components/ui.tsx`, a ResizeObserver plus a height transition), and the text
   slides in from the side of the chosen tab. Scrollbars are thin and in the theme's colors.

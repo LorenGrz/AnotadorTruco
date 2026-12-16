@@ -9,6 +9,10 @@ window.matchMedia = (query: string) =>
 HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
   this.open = true;
 };
+HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+  this.open = false;
+  this.dispatchEvent(new Event("close"));
+};
 
 const column = (team: string) =>
   screen.getByRole("button", { name: new RegExp(`${team} tiene \\d+\\.$`) });

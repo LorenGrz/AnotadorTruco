@@ -110,16 +110,41 @@ dialog.sheet {
   background: var(--mesa);
   color: var(--texto);
   padding: 0;
+  /* Same place whether modal or on its way out, so closing never jumps. */
+  position: fixed;
+  inset: 0;
+  z-index: 50;
 }
-dialog.sheet[open] {
-  animation: rise 280ms var(--ease-out-soft);
+
+/* Sheets slide up from the bottom edge and back down at the same slow pace; the backdrop fades with them.
+   display and overlay are discrete, so the sheet stays on top while it slides out.
+   Sheet in components/ui.tsx stays mounted for this time (SLIDE_MS). */
+dialog.sheet,
+dialog.sheet::backdrop {
+  transition:
+    translate 420ms var(--ease-out-soft),
+    opacity 420ms var(--ease-out-soft),
+    display 420ms allow-discrete,
+    overlay 420ms allow-discrete;
+}
+dialog.sheet {
+  translate: 0 100%;
 }
 dialog.sheet::backdrop {
   background: color-mix(in oklab, #120c08 55%, transparent);
+  opacity: 0;
 }
-@keyframes rise {
-  from {
-    transform: translateY(40px);
+dialog.sheet[open] {
+  translate: 0 0;
+}
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  dialog.sheet[open] {
+    translate: 0 100%;
+  }
+  dialog.sheet[open]::backdrop {
     opacity: 0;
   }
 }
@@ -150,14 +175,15 @@ dialog.sheet::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .tab-pill,
-  .auto-height {
+  .auto-height,
+  dialog.sheet,
+  dialog.sheet::backdrop {
     transition: none;
   }
   .slide-from-end,
   .slide-from-start,
   .lay,
-  .tick,
-  dialog.sheet[open] {
+  .tick {
     animation: none;
   }
 }
