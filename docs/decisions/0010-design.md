@@ -25,7 +25,7 @@ redesigning the rest. The scorer is used at a table, often at night, glancing fr
 - The scorer fills the screen: tap anywhere in a column to add, − below it. Rules and settings
   open as bottom sheets (native `<dialog>`), so nothing distracts during play.
 - Sheets slide up from the bottom edge and back down, and the backdrop fades with them, whichever way
-  they close (Listo, Esc, a tap outside): CSS transitions with `@starting-style` and discrete
+  they close (the X, Esc, a tap outside): CSS transitions with `@starting-style` and discrete
   `display`/`overlay`. A browser without those opens and closes them at once.
 - Switching rule tabs never jumps: the pill glides to the new tab and the text slides in from the side
   of the chosen tab. The Reglamento sheet keeps one height, its full 90dvh (`Sheet`'s `fixedHeight`), and its

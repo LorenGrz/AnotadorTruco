@@ -57,7 +57,7 @@ describe("App", () => {
     render(<App />);
     add("Nos");
     expect(screen.getByRole("dialog", { name: "Ganó Nos" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Listo" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
     add("Ellos");
     expect(scoreOf("Ellos")).toBe(3);
   });
